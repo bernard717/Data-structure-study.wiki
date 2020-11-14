@@ -34,6 +34,7 @@ scores[i]와 같은 표현을 통한 배열 접근은 빠른 속도의 주소 �
 ### Array with primitive types
 ![Array with primitive types in java](https://user-images.githubusercontent.com/41356074/99141081-9ad62580-268a-11eb-81dc-6829797c4b57.jpg)
 
+### Array with reference types
 ![array with reference types in java](https://user-images.githubusercontent.com/41356074/99141083-9f024300-268a-11eb-8fd1-7f4ff747e937.jpg)
 
  
