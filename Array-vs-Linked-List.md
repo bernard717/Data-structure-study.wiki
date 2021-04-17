@@ -37,4 +37,14 @@ scores[i]와 같은 표현을 통한 배열 접근은 빠른 속도의 주소 �
 ### Array with reference types
 ![array with reference types in java](https://user-images.githubusercontent.com/41356074/99141083-9f024300-268a-11eb-8fd1-7f4ff747e937.jpg)
 
+
+## 4) Locality of Reference & problem of linked list
+cache miss를 줄이기 위해, CPU는 RAM의 주소 x에 있는 데이터를 접근하고 싶을 때 주소 x에 있는 데이터 뿐만 아니라 그 주위에 있는 데이터도 fetch한다. 이는 locality of reference, 즉 특정 메모리 위치가 특정 시간에 참조되었다면, 그 근처의 메모리 위치도 가까운 시간 내에 참조될 가능성이 높다는 가정에 의한 것이다. 그래서 CPU에 의해 실행될 데이터가 메모리 내에 서로 붙어있다면, locality of refercne를 이용하고 cache miss를 줄일 수 있다. 
+
+array는 그 요소들이 서로 옆에 붙어있기 때문에 cache-friendly 자료구조이지만, linked list의 요소들은 메모리 내에 아무데나 위치해있다. 그래서 linked list를 iterate할 때 많은 cache miss가 발생하고 이는 성능에 overhead를 가져오게 된다.
+
+## 5) Performance of Array vs Linked List
+array에서 random-insertion, random-deletion을 할 때는 연속되는 요소들을 옮겨야 한다. 그러나 이렇게 옮기는 대상의 크기가 작을 경우, 이렇게 요소를 옮기는 것이 cache miss보다 비용이 적게 든다. 반면 각 요소의 크기가 32byte이상일 경우에는 요소들을 옮기는 것이 비용이 더 많이 든다. 
+
+java에서는 array에 object를 직접 넣는 대신 object는 heap에 있고 이 object를 가리키는 참조 값만 list에 넣어둔다. 그렇기 때문에 그 사이즈는 8byte를 넘지 않고 대부분의 경우 array를 쓰는 것이 성능 면에서 효율적이다.  
  
